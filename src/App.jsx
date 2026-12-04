@@ -4,6 +4,7 @@ import { fighters, films, worlds, channel, demoFile } from './content';
 import { classifyPlatform, downloadState } from './platform';
 import { defaultDemoDownloadUrl, isExternalDownload } from './download';
 import { pages } from './pages';
+import { PrivacyPage, SupportPage } from './InformationPages';
 
 function usePlatform() {
  const [platform, setPlatform] = useState(null);
@@ -57,7 +58,7 @@ export default function App({ page = pages[0] }) {
   <a className="skip-link" href="#main">Skip to content</a>
   <header className="site-header"><a className="wordmark" href="/" aria-label="DEVPOOL Sound of Combat home">DEVPOOL<span>SOUND OF COMBAT</span></a>
    <button className="nav-toggle" onClick={()=>setNavOpen(!navOpen)} aria-label={navOpen?'Close menu':'Open menu'} aria-expanded={navOpen} aria-controls="main-nav">{navOpen?<X/>:<Menu/>}</button>
-   <nav id="main-nav" className={navOpen?'navigation is-open':'navigation'} aria-label="Main navigation">{pages.map(item=><a key={item.id} href={item.path} aria-current={item.id===page.id?'page':undefined} onClick={()=>setNavOpen(false)}>{item.label}</a>)}</nav>
+   <nav id="main-nav" className={navOpen?'navigation is-open':'navigation'} aria-label="Main navigation">{pages.filter(item=>!item.footerOnly).map(item=><a key={item.id} href={item.path} aria-current={item.id===page.id?'page':undefined} onClick={()=>setNavOpen(false)}>{item.label}</a>)}</nav>
    <a href="/demo/" className="button primary header-button"><Gamepad2 size={17}/> PLAY THE DEMO</a>
   </header>
   <main id="main" className={home?"home-page":"interior-page"}>
@@ -111,14 +112,16 @@ export default function App({ page = pages[0] }) {
    {(home || page.id==='game') && <>
 <section className="closing-section"><p className="eyebrow">THE DREAM IS JUST GETTING STARTED</p><h2>DON’T SLEEP<br/><em>ON DEVPOOL.</em></h2><div className="hero-actions"><a className="button primary" href="/demo/"><Download size={18}/> PLAY THE DEMO</a><a className="button ghost" href={channel} target="_blank" rel="noreferrer"><Youtube size={19}/> FOLLOW THE JOURNEY</a></div><div className="platform-list"><span>WINDOWS PC <b>DEMO AVAILABLE</b></span><span>STEAM</span><span>EPIC GAMES STORE</span><span>XBOX</span><span>PLAYSTATION</span></div><p className="platform-note">Full-game platform targets · Release timing and console availability subject to confirmation</p></section>
      </>}
-    {page.id==='not-found' && <section className="section not-found"><p className="eyebrow">PAGE NOT FOUND</p><h2>LOST IN<br/><em>THE DREAM?</em></h2><p>This page does not exist. Head back to the DEVPOOL hub to find your next fight.</p><a className="button primary" href="/">RETURN HOME</a></section>}
+    {page.id==='privacy' && <PrivacyPage/>}
+   {page.id==='support' && <SupportPage/>}
+   {page.id==='not-found' && <section className="section not-found"><p className="eyebrow">PAGE NOT FOUND</p><h2>LOST IN<br/><em>THE DREAM?</em></h2><p>This page does not exist. Head back to the DEVPOOL hub to find your next fight.</p><a className="button primary" href="/">RETURN HOME</a></section>}
   </main>
-  <footer className="site-footer"><a className="wordmark" href="/">DEVPOOL<span>SOUND OF COMBAT</span></a><div><p>DEV STUDIOS · KEYSTONE HOMESCHOOL LLC</p><small>© {new Date().getFullYear()} Keystone Homeschool LLC. All rights reserved.</small></div><nav aria-label="Footer"><a href={channel} target="_blank" rel="noreferrer">YOUTUBE</a><a href="/demo/">THE DEMO</a><button onClick={()=>setModal({type:'privacy'})}>PRIVACY</button></nav></footer>
+  <footer className="site-footer"><a className="wordmark" href="/">DEVPOOL<span>SOUND OF COMBAT</span></a><div><p>DEV STUDIOS · KEYSTONE HOMESCHOOL LLC</p><small>© {new Date().getFullYear()} Keystone Homeschool LLC. All rights reserved.</small></div><nav aria-label="Footer"><a href={channel} target="_blank" rel="noreferrer">YOUTUBE</a><a href="/demo/">THE DEMO</a><a href="/privacy/" aria-current={page.id==='privacy'?'page':undefined}>PRIVACY</a><a href="/support/" aria-current={page.id==='support'?'page':undefined}>SUPPORT</a></nav></footer>
   <dialog ref={dialog} className="media-dialog" aria-labelledby="dialog-title" onCancel={close} onClose={close} onClick={e=>{if(e.target===e.currentTarget)close();}}><div className="dialog-header"><h2 id="dialog-title">{modal?.type==='trailer'?'Official gameplay preview':modal?.type==='youtube'?modal.film.title:modal?.type==='world'?modal.world.name:'Privacy & media'}</h2><button className="icon-button" aria-label="Close viewer" onClick={close}><X/></button></div>
    {modal?.type==='trailer'&&<video className="trailer-video" controls playsInline autoPlay preload="metadata" poster="/assets/gameplay-trailer-poster.jpg"><source media="(max-width:700px)" src="/media/gameplay-mobile.mp4" type="video/mp4"/><source src="/media/official-gameplay-trailer.mp4" type="video/mp4"/>Your browser cannot play this video. <a href="/media/official-gameplay-trailer.mp4">Open gameplay video</a>.</video>}
    {modal?.type==='youtube'&&<><iframe className="youtube-player" src={'https://www.youtube-nocookie.com/embed/'+modal.film.id+'?autoplay=1&rel=0'} title={modal.film.title} allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen/><p className="dialog-note"><a href={'https://www.youtube.com/watch?v='+modal.film.id} target="_blank" rel="noreferrer">Watch on YouTube</a></p></>}
    {modal?.type==='world'&&<><img className="world-full" src={'/worlds/'+modal.world.id+'.webp'} alt={modal.world.name+' arena backdrop'}/><p className="dialog-note">{modal.world.caption} · Arena backdrop artwork</p></>}
-   {modal?.type==='privacy'&&<div className="privacy-copy"><p>This frontend does not include accounts, contact forms, advertising trackers or analytics.</p><p>Character loops and the gameplay preview are served as local video files. YouTube embeds load only when you choose to play an official cinematic. Playback then uses YouTube’s privacy-enhanced player and is subject to YouTube’s own policies.</p><p>The demo download opens Google Drive in a new tab and may require Google’s download confirmation. Opening external links takes you to the linked service. Your hosting provider may process normal server access logs when you visit or download files.</p><a href="https://policies.google.com/privacy" target="_blank" rel="noreferrer">Read Google / YouTube privacy information</a></div>}
+
   </dialog>
  </>;
 }

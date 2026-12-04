@@ -71,3 +71,11 @@ Hosting references: https://render.com/docs/static-sites and https://render.com/
 `npm test` covers 20 checks: device gates, corrected roster identities, media presence, nine backdrops, supplied film IDs and production SEO. Browser review covered desktop and a 390px phone viewport, roster selection/search, video readiness, mobile navigation, dialogs and overflow. Installer checksum and HTTP range transfers were verified separately. Embedded YouTube playback depends on YouTube/browser/network availability; complete film playback and physical-device compatibility are not certified by these checks.
 
 Pre-change source backup and validation evidence: D:/devpool/Saved/OfficialSite-20261203.
+
+## Store privacy and support links
+
+Public Privacy Policy: https://www.devpoolsoundofcombat.com/privacy/
+Public Support: https://www.devpoolsoundofcombat.com/support/
+Public support/privacy email supplied by the owner: DEVMUSIC404@GMAIL.COM
+
+These pages cover the current website and Windows Nightfall demo. Keep their data-handling disclosures current when adding analytics, accounts, Xbox services or online functionality. Check the URLs after the Render deployment before submitting them in Partner Center.

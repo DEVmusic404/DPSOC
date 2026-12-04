@@ -6,6 +6,8 @@ export const pages = [
  {id:'worlds',path:'/worlds/',label:'THE WORLDS',title:'The Worlds & Arenas | DEVPOOL: Sound of Combat',heading:'The Worlds of DEVPOOL: Sound of Combat',description:'Explore nine DEVPOOL arena settings, from moonlit Nightfall and Fractured City to Puppet Theatre, Josh Labs and the Final Dream.'},
  {id:'watch',path:'/watch/',label:'WATCH',title:'Gameplay & Official Cinematics | DEVPOOL: Sound of Combat',heading:'Watch DEVPOOL Gameplay and Cinematics',description:'Watch the official DEVPOOL gameplay preview, The Null Director and Night Fall music-video cinematics from DEV Studios.'},
  {id:'demo',path:'/demo/',label:'PC DEMO',title:'Download the Windows Demo | DEVPOOL: Sound of Combat',heading:'Play the DEVPOOL Nightfall Windows Demo',description:'Download the DEVPOOL Windows PC demo. Watch the opening film, explore Nightfall, face Knightmare and Sandman, and complete the first chapter.'},
+ {id:'privacy',path:'/privacy/',label:'PRIVACY',footerOnly:true,title:'Privacy Policy | DEVPOOL: Sound of Combat',heading:'DEVPOOL Privacy Policy',description:'Privacy information for the DEVPOOL website and Windows Nightfall demo, including local saves, third-party services and support contact details.'},
+ {id:'support',path:'/support/',label:'SUPPORT',footerOnly:true,title:'Support & Contact | DEVPOOL: Sound of Combat',heading:'DEVPOOL Support and Contact',description:'Contact DEV Studios for DEVPOOL demo support, report a bug, or ask a privacy question. Email DEVMUSIC404@GMAIL.COM.'},
 ];
 export const notFoundPage = {id:'not-found',path:'/404.html',title:'Page Not Found | DEVPOOL: Sound of Combat',heading:'Lost in the dream?',description:'Return to the official DEVPOOL game hub.'};
 export function pageForPath(pathname='/') {

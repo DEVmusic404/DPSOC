@@ -26,4 +26,4 @@ for (const page of [...pages,notFoundPage]) {
 }
 const sitemap='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+pages.map(page=>'<url><loc>'+siteOrigin+page.path+'</loc></url>').join('')+'</urlset>\n';
 await fs.writeFile('dist/sitemap.xml',sitemap);
-console.log('Prerendered six standalone pages, route SEO, sitemap and a 404 page.');
+console.log('Prerendered 8 standalone pages, route SEO, sitemap and a 404 page.');
