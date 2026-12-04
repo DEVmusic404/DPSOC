@@ -1,26 +1,69 @@
-# DEVPOOL: Sound of Combat
+# DEVPOOL: Sound of Combat — Official Website
 
-Official launch hub frontend, built with React and Vite.
+Frontend-only React/Vite game hub. Local review is ready at http://127.0.0.1:8001. Source is prepared for GitHub; the website has not been deployed.
 
 ## Run locally
 
-```sh
-npm install
+Requires Node.js 22.12 or newer and npm.
+
+```powershell
+npm ci
 npm run dev
 ```
 
-`npm run build` creates the production `dist` directory. `npm run preview` serves that build.
+Open http://127.0.0.1:8001. Stop the server with Ctrl+C. START-LOCAL.cmd runs this command from the correct directory. If port 8001 is already serving the site, use that existing preview.
 
-## Update content
+```powershell
+npm run build
+npm test
+npm run preview
+```
 
-Edit `src/content.js` for YouTube cutscenes, fighter descriptions and cinematic gallery entries. Local artwork lives in `public/assets`. Layout and launch platform details live in `src/main.jsx`; styles in `src/styles.css`.
+Stop the development server before using preview on the same port. The production files are in dist; serve them over HTTP rather than opening index.html directly. Build pre-renders React content for search engines, then hydrates it for interaction.
 
-Current artwork, fighter portraits, cutscene IDs, release target and platform statuses were sourced from https://dev-404.com/game on December 3, 2026. Gallery images are presented as cinematic artwork, not gameplay screenshots. The site embeds official YouTube videos using youtube-nocookie.com only after a play interaction; YouTube thumbnails load from i.ytimg.com. Google Fonts supplies Barlow fonts with local fallbacks.
+## Included
 
-## Launch handoff
+- Cinematic landing page, 16-character interactive roster with actual idle clips and search.
+- Nine real arena backdrops, supplied gameplay preview and two official YouTube films.
+- Nightfall demo download, studio section, FAQ and privacy information.
+- Responsive navigation, keyboard-accessible dialogs, reduced-motion support and locally hosted fonts.
+- Canonical URL, metadata, social image, structured data, sitemap and robots.txt for https://www.devpoolsoundofcombat.com.
 
-- Replace the development-follow CTA with confirmed wishlist or purchase URLs when store listings are available.
-- Add approved gameplay footage and actual in-game screenshots when supplied.
-- Confirm release timing, platform approvals, legal copy and final branding before a public launch.
-- No email collection, checkout, analytics or backend is configured. Follow buttons link to the official DEV Studios YouTube channel.
-- `.openai/hosting.json` configures the private Sites review deployment; the Vite production output can also be deployed to any static host.
+No backend, account system, email collection, analytics or checkout is configured. YouTube embeds connect to YouTube only after a viewer opens a film; thumbnails are local. Internet access is required to watch the YouTube films. Local gameplay and character videos work without third-party media hosting.
+
+## Demo download
+
+public/downloads/DEVPOOL-Demo-Setup-1.0.0-demo1.exe is the actual 3,109,295,652-byte Windows demo installer. It is deliberately Git-ignored. It has been copied locally without changing the original game build. public/demo-checksums.txt contains its SHA-256 checksum. The local production build includes this installer.
+
+The download button is enabled for recognized Windows desktop browsers. Phones/tablets and other operating systems see a disabled button with an explanation. This is frontend device guidance, not server-side access control. Physical phone testing has not been performed.
+
+When building from Git without the installer, the download stays disabled until VITE_DEMO_DOWNLOAD_URL points to a real hosted installer. Set that build-time variable and rebuild. Do not add the installer to the source repository. A cross-origin download host must send an appropriate Content-Disposition header if a forced file download is required.
+
+## Content maintenance
+
+- src/content.js: fighter identities, descriptions, arenas and supplied YouTube IDs.
+- src/App.jsx: layout, interactions, players and download UI.
+- src/platform.js: device classification and download availability.
+- src/styles.css: responsive visual design.
+- public/characters and public/media/characters: portraits and prepared idle clips.
+- public/worlds: approved enhanced arena backdrops.
+- public/media/official-gameplay-trailer.mp4 and gameplay-mobile.mp4: H.264/AAC web copies of the supplied gameplay master.
+- public/fonts: Rajdhani fonts and their OFL license.
+
+Original game assets and the supplied gameplay master remain unchanged. Character clips were cropped from the game's packed color/mask media; mask panels are excluded. Their visual motion is retained from the original loops. No new characters or gameplay assets were generated.
+
+## Hosting handoff
+
+Source repository: https://github.com/DEVmusic404/DPSOC.git
+
+Planned flow: GitHub → Render static site → IONOS-managed domain. render.yaml is supplied. Use build command `npm ci && npm run build` and publish directory `dist`. Configure VITE_DEMO_DOWNLOAD_URL when your download host is ready. The installer is not included in Git. The website source is versioned in this repository. Deployment and DNS configuration remain separate steps.
+
+Add www.devpoolsoundofcombat.com and devpoolsoundofcombat.com in Render, then use the DNS records Render provides in IONOS. No DNS destination is guessed here. The existing .openai metadata is inherited from an earlier project and is not required by Render.
+
+Hosting references: https://render.com/docs/static-sites and https://render.com/docs/custom-domains
+
+## Validation
+
+`npm test` covers 20 checks: device gates, corrected roster identities, media presence, nine backdrops, supplied film IDs and production SEO. Browser review covered desktop and a 390px phone viewport, roster selection/search, video readiness, mobile navigation, dialogs and overflow. Installer checksum and HTTP range transfers were verified separately. Embedded YouTube playback depends on YouTube/browser/network availability; complete film playback and physical-device compatibility are not certified by these checks.
+
+Pre-change source backup and validation evidence: D:/devpool/Saved/OfficialSite-20261203.
