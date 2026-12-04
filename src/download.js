@@ -1,2 +1,2 @@
-export const defaultDemoDownloadUrl = 'https://drive.usercontent.google.com/download?id=1m8eJZmYamqRksJtXQfyRFQTlXwhFtAIX&export=download';
+export const defaultDemoDownloadUrl = 'https://apps.microsoft.com/detail/9P47RS347K3R?hl=en-us&gl=US&ocid=pdpshare';
 export const isExternalDownload = url => /^https?:\/\//i.test(url);

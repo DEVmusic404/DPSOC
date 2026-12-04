@@ -15,5 +15,5 @@ test('Privacy and support publish the owner-approved contact',()=>{
 });
 test('Privacy policy covers the demo and its actual external services',()=>{
  const html=readFileSync('dist/privacy/index.html','utf8');
- for(const text of ['local saves','Google Drive','Microsoft Store','YouTube','Gmail','Retention','December 3, 2026'])assert.ok(html.includes(text),text);
+ for(const text of ['local saves','Microsoft Store','YouTube','Gmail','Retention','December 4, 2026'])assert.ok(html.includes(text),text);
 });

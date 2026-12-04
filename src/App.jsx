@@ -33,11 +33,9 @@ function DownloadButton({ platform, location = 'demo' }) {
  const state = downloadState(platform, __DEMO_DOWNLOAD_AVAILABLE__);
  const url = import.meta.env.VITE_DEMO_DOWNLOAD_URL || defaultDemoDownloadUrl;
  const external = isExternalDownload(url);
- const googleDrive = /^https:\/\/(drive\.google\.com|drive\.usercontent\.google\.com)\//i.test(url);
  return <div className="download-control">
   {state.enabled ? <a className="button primary download-button" href={url} download={external ? undefined : demoFile} target={external ? "_blank" : undefined} rel={external ? "noopener noreferrer" : undefined} data-demo-download={location}><Download size={20}/>{state.label}</a> : <button className="button primary download-button" disabled><Monitor size={20}/>{state.label}</button>}
   <p className="download-detail" role="status">{state.detail}</p>
-  {state.enabled && googleDrive && <p className="download-detail">Google Drive may ask you to confirm the download in a new tab. This site stays open.</p>}
  </div>;
 }
 export default function App({ page = pages[0] }) {

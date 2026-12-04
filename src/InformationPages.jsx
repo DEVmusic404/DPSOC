@@ -5,7 +5,7 @@ export function PrivacyPage() {
  return <article id="privacy" className="section information-page">
   <p className="eyebrow">DEV STUDIOS / KEYSTONE HOMESCHOOL LLC</p>
   <h2>PRIVACY<br/><em>POLICY.</em></h2>
-  <p className="policy-date">Effective date: December 3, 2026</p>
+  <p className="policy-date">Effective date: December 4, 2026</p>
   <p className="lead">Your game progress belongs on your device.</p>
   <p>This policy explains how Keystone Homeschool LLC, operating its digital entertainment division as DEV Studios, handles information connected with the DEVPOOL: Sound of Combat website and the current Windows Nightfall demo. It does not describe unannounced features of future releases.</p>
   <section><h3>The website</h3>
@@ -19,7 +19,7 @@ export function PrivacyPage() {
   </section>
   <section><h3>Videos, downloads and Microsoft Store</h3>
    <p>YouTube embeds load when you choose to open an official film or play the official album playlist. YouTube may process viewing, device and network information and use cookies or similar technologies under its own policy. The player uses YouTube’s privacy-enhanced embed domain; this does not mean YouTube processes no data.</p>
-   <p>The website demo download opens Google Drive. Google may process your download request, IP address, browser details and Google account information if you are signed in. Google controls its download confirmations, availability and retention.</p>
+   <p>The website demo button opens the official Microsoft Store listing. Microsoft handles the Store download and installation process under its own privacy policies.</p>
    <p>If you acquire the demo through Microsoft Store, Microsoft handles Store account, acquisition, installation, licensing and platform diagnostics under its own privacy terms. This policy does not replace Microsoft’s policy. Assigned Xbox product identifiers do not by themselves mean this demo offers Xbox sign-in, achievements or cloud saves.</p>
    <ul className="information-links">
     <li><a href="https://policies.google.com/privacy" target="_blank" rel="noreferrer">Google and YouTube privacy policy</a></li>
@@ -63,7 +63,7 @@ export function SupportPage() {
    <p>Do not send passwords, Store sign-in codes, payment details or identity documents. Send a log or saved-game file only if needed for the issue, and review it first for usernames, paths or other private information.</p>
   </section>
   <section><h3>Demo download and installation</h3>
-   <p>The current demo is for 64-bit Windows PCs. The website download is a single offline EXE installer. Google Drive may ask you to confirm the large-file download. Microsoft Store installations use Microsoft’s installation process instead.</p>
+   <p>The current demo is for 64-bit Windows PCs. Use the demo button to open the official Microsoft Store listing, then follow Microsoft’s installation process.</p>
    <p>The Nightfall demo contains the opening film, first level, Knightmare and Sandman encounters, and ending film. Other campaign levels and Arcade modes are part of the full game. The demo has separate saved progress from the full game.</p>
    <a className="button primary" href="/demo/">DEMO DETAILS</a>
   </section>
