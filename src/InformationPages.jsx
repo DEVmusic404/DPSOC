@@ -19,7 +19,7 @@ export function PrivacyPage() {
   </section>
   <section><h3>Videos, downloads and Microsoft Store</h3>
    <p>YouTube embeds load when you choose to open an official film or play the official album playlist. YouTube may process viewing, device and network information and use cookies or similar technologies under its own policy. The player uses YouTube’s privacy-enhanced embed domain; this does not mean YouTube processes no data.</p>
-   <p>The website demo button opens the official Microsoft Store listing. Microsoft handles the Store download and installation process under its own privacy policies.</p>
+   <p>Windows demo downloads open the official Microsoft Store listing. Microsoft handles that download and installation process under its own privacy policies. The Android test APK is delivered through GitHub Releases; GitHub may process standard download and network information under its privacy policy.</p>
    <p>If you acquire the demo through Microsoft Store, Microsoft handles Store account, acquisition, installation, licensing and platform diagnostics under its own privacy terms. This policy does not replace Microsoft’s policy. Assigned Xbox product identifiers do not by themselves mean this demo offers Xbox sign-in, achievements or cloud saves.</p>
    <ul className="information-links">
     <li><a href="https://policies.google.com/privacy" target="_blank" rel="noreferrer">Google and YouTube privacy policy</a></li>
@@ -63,7 +63,7 @@ export function SupportPage() {
    <p>Do not send passwords, Store sign-in codes, payment details or identity documents. Send a log or saved-game file only if needed for the issue, and review it first for usernames, paths or other private information.</p>
   </section>
   <section><h3>Demo download and installation</h3>
-   <p>The current demo is for 64-bit Windows PCs. Use the demo button to open the official Microsoft Store listing, then follow Microsoft’s installation process.</p>
+   <p>Windows PCs use the official Microsoft Store listing. Android phones can download the early test APK from the demo page; performance and compatibility are still being checked. There is no iPhone or iPad version. When reporting an Android issue, include your phone model, Android version and test-build number.</p>
    <p>The Nightfall demo contains the opening film, first level, Knightmare and Sandman encounters, and ending film. Other campaign levels and Arcade modes are part of the full game. The demo has separate saved progress from the full game.</p>
    <a className="button primary" href="/demo/">DEMO DETAILS</a>
   </section>

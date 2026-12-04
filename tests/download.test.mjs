@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {defaultDemoDownloadUrl,isExternalDownload} from '../src/download.js';
+import {defaultDemoDownloadUrl,androidDemoDownloadUrl,isExternalDownload} from '../src/download.js';
 test('Public demo uses the official Microsoft Store listing',()=>{
  const url=new URL(defaultDemoDownloadUrl);
  assert.equal(url.hostname,'apps.microsoft.com');
@@ -9,3 +9,5 @@ test('Public demo uses the official Microsoft Store listing',()=>{
  assert.equal(isExternalDownload(defaultDemoDownloadUrl),true);
  assert.equal(isExternalDownload('/downloads/demo.exe'),false);
 });
+
+test('Android download uses the published Test 4 APK release',()=>{const url=new URL(androidDemoDownloadUrl);assert.equal(url.hostname,'github.com');assert.ok(url.pathname.endsWith('/android-demo-test4/DEVPOOL-Demo-Android-VideoSkip-test4.apk'));});

@@ -80,6 +80,10 @@ Public support/privacy email supplied by the owner: DEVMUSIC404@GMAIL.COM
 
 These pages cover the current website and Windows Nightfall demo. Keep their data-handling disclosures current when adding analytics, accounts, Xbox services or online functionality. Check the URLs after the Render deployment before submitting them in Partner Center.
 
+## Android demo test download
+
+Android browsers on `/demo/` receive the Test 4 APK download; Windows browsers keep the Microsoft Store button and iPhone/iPad browsers cannot download an incompatible installer. `src/download.js` holds the GitHub Release asset URL. The APK is hosted as a release asset rather than committed into website source. `public/android-demo-checksums.txt` contains its SHA-256 and size. Android instructions identify this as an early test build and explain updating the installed demo to preserve saved progress. Gameplay performance and physical-phone installation still require device testing.
+
 ## Official music album
 
 The official album appears on Home and the Watch page at `/watch/#album`. The exact supplied playlist is `OLAK5uy_lqnkgUyGcXayOaoijr_nG6g6W0iuTOqu0`. Its published YouTube cover art is stored locally in public/assets/official-album-cover.png. A privacy-enhanced playlist player loads only after a play click; a normal YouTube link remains available for sign-in or embed restrictions. No audio autoplays on page load. Album details live in src/content.js and presentation in src/AlbumFeature.jsx.
