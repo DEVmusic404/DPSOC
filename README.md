@@ -37,7 +37,7 @@ public/downloads/DEVPOOL-Demo-Setup-1.0.0-demo1.exe is the actual 3,109,295,652-
 
 The download button is enabled for recognized Windows desktop browsers. Phones/tablets and other operating systems see a disabled button with an explanation. This is frontend device guidance, not server-side access control. Physical phone testing has not been performed.
 
-When building from Git without the installer, the download stays disabled until VITE_DEMO_DOWNLOAD_URL points to a real hosted installer. Set that build-time variable and rebuild. Do not add the installer to the source repository. A cross-origin download host must send an appropriate Content-Disposition header if a forced file download is required.
+The default public download is the supplied Google Drive file, configured in src/download.js. External downloads open in a new tab so the website stays open. Google currently displays its large-file download confirmation for this installer. VITE_DEMO_DOWNLOAD_URL can override the host; rebuild after changing it. Do not add the installer to the source repository. A cross-origin download host must send an appropriate Content-Disposition header if a forced file download is required.
 
 ## Content maintenance
 
@@ -56,7 +56,7 @@ Original game assets and the supplied gameplay master remain unchanged. Characte
 
 Source repository: https://github.com/DEVmusic404/DPSOC.git
 
-Planned flow: GitHub → Render static site → IONOS-managed domain. render.yaml is supplied. Use build command `npm ci && npm run build` and publish directory `dist`. Configure VITE_DEMO_DOWNLOAD_URL when your download host is ready. The installer is not included in Git. The website source is versioned in this repository. Deployment and DNS configuration remain separate steps.
+Planned flow: GitHub → Render static site → IONOS-managed domain. render.yaml is supplied. Use build command `npm ci && npm run build` and publish directory `dist`. The Google Drive download works without additional environment configuration. Optionally set VITE_DEMO_DOWNLOAD_URL to use another host. The installer is not included in Git. The website source is versioned in this repository. Deployment and DNS configuration remain separate steps.
 
 Add www.devpoolsoundofcombat.com and devpoolsoundofcombat.com in Render, then use the DNS records Render provides in IONOS. No DNS destination is guessed here. The existing .openai metadata is inherited from an earlier project and is not required by Render.
 

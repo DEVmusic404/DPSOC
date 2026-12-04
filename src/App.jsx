@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { Play, X, Menu, Download, Monitor, Gamepad2, Youtube, ChevronLeft, ChevronRight, Pause, ExternalLink, ShieldCheck, Music2, Swords, Check } from 'lucide-react';
 import { fighters, films, worlds, channel, demoFile } from './content';
 import { classifyPlatform, downloadState } from './platform';
+import { defaultDemoDownloadUrl, isExternalDownload } from './download';
 
 function usePlatform() {
  const [platform, setPlatform] = useState(null);
@@ -27,10 +28,13 @@ function FighterVisual({ fighter, paused, modalOpen }) {
 }
 function DownloadButton({ platform, location = 'demo' }) {
  const state = downloadState(platform, __DEMO_DOWNLOAD_AVAILABLE__);
- const url = import.meta.env.VITE_DEMO_DOWNLOAD_URL || '/downloads/'+demoFile;
+ const url = import.meta.env.VITE_DEMO_DOWNLOAD_URL || defaultDemoDownloadUrl;
+ const external = isExternalDownload(url);
+ const googleDrive = /^https:\/\/(drive\.google\.com|drive\.usercontent\.google\.com)\//i.test(url);
  return <div className="download-control">
-  {state.enabled ? <a className="button primary download-button" href={url} download={demoFile} data-demo-download={location}><Download size={20}/>{state.label}</a> : <button className="button primary download-button" disabled><Monitor size={20}/>{state.label}</button>}
+  {state.enabled ? <a className="button primary download-button" href={url} download={external ? undefined : demoFile} target={external ? "_blank" : undefined} rel={external ? "noopener noreferrer" : undefined} data-demo-download={location}><Download size={20}/>{state.label}</a> : <button className="button primary download-button" disabled><Monitor size={20}/>{state.label}</button>}
   <p className="download-detail" role="status">{state.detail}</p>
+  {state.enabled && googleDrive && <p className="download-detail">Google Drive may ask you to confirm the download in a new tab. This site stays open.</p>}
  </div>;
 }
 export default function App() {
@@ -86,7 +90,7 @@ export default function App() {
    {modal?.type==='trailer'&&<video className="trailer-video" controls playsInline autoPlay preload="metadata" poster="/assets/gameplay-trailer-poster.jpg"><source media="(max-width:700px)" src="/media/gameplay-mobile.mp4" type="video/mp4"/><source src="/media/official-gameplay-trailer.mp4" type="video/mp4"/>Your browser cannot play this video. <a href="/media/official-gameplay-trailer.mp4">Open gameplay video</a>.</video>}
    {modal?.type==='youtube'&&<><iframe className="youtube-player" src={'https://www.youtube-nocookie.com/embed/'+modal.film.id+'?autoplay=1&rel=0'} title={modal.film.title} allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen/><p className="dialog-note"><a href={'https://www.youtube.com/watch?v='+modal.film.id} target="_blank" rel="noreferrer">Watch on YouTube</a></p></>}
    {modal?.type==='world'&&<><img className="world-full" src={'/worlds/'+modal.world.id+'.webp'} alt={modal.world.name+' arena backdrop'}/><p className="dialog-note">{modal.world.caption} · Arena backdrop artwork</p></>}
-   {modal?.type==='privacy'&&<div className="privacy-copy"><p>This frontend does not include accounts, contact forms, advertising trackers or analytics.</p><p>Character loops and the gameplay preview are served as local video files. YouTube embeds load only when you choose to play an official cinematic. Playback then uses YouTube’s privacy-enhanced player and is subject to YouTube’s own policies.</p><p>Opening external links takes you to the linked service. Your hosting provider may process normal server access logs when you visit or download files.</p><a href="https://policies.google.com/privacy" target="_blank" rel="noreferrer">Read Google / YouTube privacy information</a></div>}
+   {modal?.type==='privacy'&&<div className="privacy-copy"><p>This frontend does not include accounts, contact forms, advertising trackers or analytics.</p><p>Character loops and the gameplay preview are served as local video files. YouTube embeds load only when you choose to play an official cinematic. Playback then uses YouTube’s privacy-enhanced player and is subject to YouTube’s own policies.</p><p>The demo download opens Google Drive in a new tab and may require Google’s download confirmation. Opening external links takes you to the linked service. Your hosting provider may process normal server access logs when you visit or download files.</p><a href="https://policies.google.com/privacy" target="_blank" rel="noreferrer">Read Google / YouTube privacy information</a></div>}
   </dialog>
  </>;
 }
