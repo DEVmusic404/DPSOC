@@ -1,3 +1,10 @@
+export const album = {
+ title: 'DEVPOOL: Sound of Combat',
+ playlistId: 'OLAK5uy_lqnkgUyGcXayOaoijr_nG6g6W0iuTOqu0',
+ url: 'https://www.youtube.com/playlist?list=OLAK5uy_lqnkgUyGcXayOaoijr_nG6g6W0iuTOqu0',
+ embedUrl: 'https://www.youtube-nocookie.com/embed/videoseries?list=OLAK5uy_lqnkgUyGcXayOaoijr_nG6g6W0iuTOqu0&autoplay=1&rel=0',
+ cover: '/assets/official-album-cover.png',
+};
 export const channel = 'https://www.youtube.com/@DEV_STUDIOS_404';
 export const demoFile = 'DEVPOOL-Demo-Setup-1.0.0-demo1.exe';
 export const films = [

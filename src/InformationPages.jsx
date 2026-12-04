@@ -18,7 +18,7 @@ export function PrivacyPage() {
    <p>Local files remain until you remove them or another device-management process removes them. Uninstalling may leave saved progress behind. Contact support for help locating the demo files before deleting anything; the full game and demo use separate saved progress.</p>
   </section>
   <section><h3>Videos, downloads and Microsoft Store</h3>
-   <p>YouTube embeds load when you choose to open an official film. YouTube may process viewing, device and network information and use cookies or similar technologies under its own policy. The player uses YouTube’s privacy-enhanced embed domain; this does not mean YouTube processes no data.</p>
+   <p>YouTube embeds load when you choose to open an official film or play the official album playlist. YouTube may process viewing, device and network information and use cookies or similar technologies under its own policy. The player uses YouTube’s privacy-enhanced embed domain; this does not mean YouTube processes no data.</p>
    <p>The website demo download opens Google Drive. Google may process your download request, IP address, browser details and Google account information if you are signed in. Google controls its download confirmations, availability and retention.</p>
    <p>If you acquire the demo through Microsoft Store, Microsoft handles Store account, acquisition, installation, licensing and platform diagnostics under its own privacy terms. This policy does not replace Microsoft’s policy. Assigned Xbox product identifiers do not by themselves mean this demo offers Xbox sign-in, achievements or cloud saves.</p>
    <ul className="information-links">

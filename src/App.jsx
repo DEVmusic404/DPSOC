@@ -1,10 +1,11 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Play, X, Menu, Download, Monitor, Gamepad2, Youtube, ChevronLeft, ChevronRight, Pause, ExternalLink, ShieldCheck, Music2, Swords, Check } from 'lucide-react';
-import { fighters, films, worlds, channel, demoFile } from './content';
+import { fighters, films, worlds, channel, demoFile, album } from './content';
 import { classifyPlatform, downloadState } from './platform';
 import { defaultDemoDownloadUrl, isExternalDownload } from './download';
 import { pages } from './pages';
 import { PrivacyPage, SupportPage } from './InformationPages';
+import AlbumFeature from './AlbumFeature';
 
 function usePlatform() {
  const [platform, setPlatform] = useState(null);
@@ -78,8 +79,9 @@ export default function App({ page = pages[0] }) {
  {path:'/game/',image:'/worlds/nightfall.webp',title:'THE GAME',copy:'Enter the dream. Discover the story and the fight.'},
  {path:'/fighters/',image:'/characters/devpool.webp',title:'THE FIGHTERS',copy:'Meet all 16 faces of Sound of Combat.'},
  {path:'/worlds/',image:'/worlds/fractured-city.webp',title:'THE WORLDS',copy:'Nine settings. One impossible journey.'},
- {path:'/watch/',image:'/assets/gameplay-trailer-poster.jpg',title:'WATCH',copy:'Official gameplay and cinematic music videos.'}
+ {path:'/watch/',image:'/assets/gameplay-trailer-poster.jpg',title:'WATCH & LISTEN',copy:'Official gameplay, cinematics and the music album.'}
  ].map(item=><a className="hub-card" href={item.path} key={item.path}><img src={item.image} alt="" loading="lazy"/><div><h3>{item.title}</h3><p>{item.copy}</p></div></a>)}</div></section>}
+   {home && <AlbumFeature compact/>}
    {page.id==='game' && <>
 <section id="game" className="section introduction"><div><p className="eyebrow">WELCOME TO SOUND OF COMBAT</p><h2>THIS DREAM<br/>DOESN’T <em>PLAY NICE.</em></h2></div><div className="introduction-copy"><p className="lead">Step into the Sandman’s world.</p><p>Follow DEVPOOL through fractured cities, moonlit arenas and impossible stages. Explore in third person, face enemies along the way, then step into focused, one-on-one fights.</p><p>The story doesn’t stop at the edge of the arena. Cinematic music-video cutscenes carry the journey forward, turning each chapter into another part of the Sound of Combat universe.</p></div></section>
    <section className="experience-grid section" aria-label="The game experience"><article><img src="/worlds/nightfall.webp" alt="Nightfall’s moonlit fighting arena" loading="lazy" width="1600" height="900"/><div><Monitor/><h3>LIVE THE JOURNEY.</h3><p>Explore the levels, clear encounters and take on each chapter’s miniboss and main boss.</p></div></article><article><img src="/worlds/dev-studios.webp" alt="The industrial DEV Studios arena" loading="lazy" width="1600" height="900"/><div><Swords/><h3>MAKE IT PERSONAL.</h3><p>Single-lane arena combat, a full character roster and cinematic special-move cuts for DEVPOOL, DEV 404 and Aurelia.</p></div></article><article><img src="/assets/youtube-jphoDSUouZo.jpg" alt="The Null Director official cinematic" loading="lazy" width="480" height="360"/><div><Music2/><h3>FEEL THE STORY.</h3><p>Music and cinematics are part of the world. Watch the official videos and hear the dream for yourself.</p></div></article></section>
@@ -93,6 +95,7 @@ export default function App({ page = pages[0] }) {
       </>}
    {page.id==='watch' && <>
 <section className="section media-section" id="watch"><div className="section-heading"><div><p className="eyebrow">THE OFFICIAL SCREENING ROOM</p><h2>WATCH THE FIGHT.<br/><em>HEAR THE DREAM.</em></h2></div><a className="text-link" href={channel} target="_blank" rel="noreferrer"><Youtube size={19}/> DEV STUDIOS ON YOUTUBE <ExternalLink size={15}/></a></div>
+    <AlbumFeature onPlay={()=>setModal({type:'album'})}/>
     <button className="featured-trailer" onClick={()=>setModal({type:'trailer'})} aria-label="Watch the official DEVPOOL gameplay preview"><img src="/assets/gameplay-trailer-poster.jpg" alt="Actual DEVPOOL gameplay from the supplied preview" loading="lazy" width="1920" height="884"/><span className="trailer-shade"/><span className="play-circle"><Play fill="currentColor"/></span><span className="trailer-caption"><small>OFFICIAL GAMEPLAY PREVIEW</small><strong>THIS IS THE FIGHT.</strong><span>Actual game footage · 2 min 13 sec</span></span></button>
     <div className="film-grid">{films.map(f=><article className="film-card" key={f.id}><button className="film-image" onClick={()=>setModal({type:'youtube',film:f})} aria-label={'Watch '+f.title}><img src={'/assets/youtube-'+f.id+'.jpg'} alt={f.title+' official cinematic thumbnail'} width="480" height="360" loading="lazy"/><span className="play-circle small"><Play fill="currentColor"/></span></button><div className="film-copy"><p className="eyebrow">{f.label}</p><h3>{f.title}</h3><p>{f.description}</p><a href={'https://www.youtube.com/watch?v='+f.id} target="_blank" rel="noreferrer">WATCH ON YOUTUBE <ExternalLink size={14}/></a></div></article>)}</div>
    </section>
@@ -116,10 +119,11 @@ export default function App({ page = pages[0] }) {
    {page.id==='support' && <SupportPage/>}
    {page.id==='not-found' && <section className="section not-found"><p className="eyebrow">PAGE NOT FOUND</p><h2>LOST IN<br/><em>THE DREAM?</em></h2><p>This page does not exist. Head back to the DEVPOOL hub to find your next fight.</p><a className="button primary" href="/">RETURN HOME</a></section>}
   </main>
-  <footer className="site-footer"><a className="wordmark" href="/">DEVPOOL<span>SOUND OF COMBAT</span></a><div><p>DEV STUDIOS · KEYSTONE HOMESCHOOL LLC</p><small>© {new Date().getFullYear()} Keystone Homeschool LLC. All rights reserved.</small></div><nav aria-label="Footer"><a href={channel} target="_blank" rel="noreferrer">YOUTUBE</a><a href="/demo/">THE DEMO</a><a href="/privacy/" aria-current={page.id==='privacy'?'page':undefined}>PRIVACY</a><a href="/support/" aria-current={page.id==='support'?'page':undefined}>SUPPORT</a></nav></footer>
-  <dialog ref={dialog} className="media-dialog" aria-labelledby="dialog-title" onCancel={close} onClose={close} onClick={e=>{if(e.target===e.currentTarget)close();}}><div className="dialog-header"><h2 id="dialog-title">{modal?.type==='trailer'?'Official gameplay preview':modal?.type==='youtube'?modal.film.title:modal?.type==='world'?modal.world.name:'Privacy & media'}</h2><button className="icon-button" aria-label="Close viewer" onClick={close}><X/></button></div>
+  <footer className="site-footer"><a className="wordmark" href="/">DEVPOOL<span>SOUND OF COMBAT</span></a><div><p>DEV STUDIOS · KEYSTONE HOMESCHOOL LLC</p><small>© {new Date().getFullYear()} Keystone Homeschool LLC. All rights reserved.</small></div><nav aria-label="Footer"><a href={channel} target="_blank" rel="noreferrer">YOUTUBE</a><a href="/demo/">THE DEMO</a><a href="/watch/#album">MUSIC</a><a href="/privacy/" aria-current={page.id==='privacy'?'page':undefined}>PRIVACY</a><a href="/support/" aria-current={page.id==='support'?'page':undefined}>SUPPORT</a></nav></footer>
+  <dialog ref={dialog} className="media-dialog" aria-labelledby="dialog-title" onCancel={close} onClose={close} onClick={e=>{if(e.target===e.currentTarget)close();}}><div className="dialog-header"><h2 id="dialog-title">{modal?.type==='trailer'?'Official gameplay preview':modal?.type==='youtube'?modal.film.title:modal?.type==='world'?modal.world.name:modal?.type==='album'?album.title+' — Official Album':'Media viewer'}</h2><button className="icon-button" aria-label="Close viewer" onClick={close}><X/></button></div>
    {modal?.type==='trailer'&&<video className="trailer-video" controls playsInline autoPlay preload="metadata" poster="/assets/gameplay-trailer-poster.jpg"><source media="(max-width:700px)" src="/media/gameplay-mobile.mp4" type="video/mp4"/><source src="/media/official-gameplay-trailer.mp4" type="video/mp4"/>Your browser cannot play this video. <a href="/media/official-gameplay-trailer.mp4">Open gameplay video</a>.</video>}
    {modal?.type==='youtube'&&<><iframe className="youtube-player" src={'https://www.youtube-nocookie.com/embed/'+modal.film.id+'?autoplay=1&rel=0'} title={modal.film.title} allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen/><p className="dialog-note"><a href={'https://www.youtube.com/watch?v='+modal.film.id} target="_blank" rel="noreferrer">Watch on YouTube</a></p></>}
+   {modal?.type==='album'&&<><iframe className="youtube-player" src={album.embedUrl} title={album.title+' official music album playlist'} referrerPolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen/><p className="dialog-note">If YouTube requires sign-in or playback is unavailable here, <a href={album.url} target="_blank" rel="noreferrer">listen to the album on YouTube</a>.</p></>}
    {modal?.type==='world'&&<><img className="world-full" src={'/worlds/'+modal.world.id+'.webp'} alt={modal.world.name+' arena backdrop'}/><p className="dialog-note">{modal.world.caption} · Arena backdrop artwork</p></>}
 
   </dialog>
