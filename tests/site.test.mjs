@@ -14,7 +14,7 @@ test('Official cinematics match the supplied video IDs',()=>assert.deepEqual(fil
 test('Every world has its game backdrop',()=>{assert.equal(worlds.length,9);for(const w of worlds)assert.ok(existsSync('public/worlds/'+w.id+'.webp'));});
 test('Production SEO contains real pre-rendered content',()=>{
  const html=readFileSync('dist/index.html','utf8');assert.match(html,/rel="canonical" href="https:\/\/www\.devpoolsoundofcombat\.com\/"/);
- assert.match(html,/application\/ld\+json/);assert.match(html,/KNIGHTMARE/);assert.match(html,/SOUND SYSTEM/);assert.match(html,/FIRST GAME/);
+ assert.match(html,/application\/ld\+json/);assert.match(html,/FIRST GAME/);
  assert.equal((html.match(/<h1/g)||[]).length,1);assert.match(readFileSync('public/robots.txt','utf8'),/sitemap\.xml/);
 });
 test('No source media file exceeds GitHub’s normal file limit',()=>{

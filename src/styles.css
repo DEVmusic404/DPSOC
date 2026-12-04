@@ -8,3 +8,19 @@
 
 #fighter-preview{scroll-margin-top:105px}
 @media(max-width:760px){.hero-background{object-position:80% top}.hero-content{padding-top:255px}#fighter-preview{scroll-margin-top:90px}}
+
+/* Separate pages retain the shared game-hub presentation. */
+.navigation a[aria-current="page"]{border-bottom-color:var(--red);color:#ff6580}
+.interior-page{min-height:calc(100svh - 84px);background:radial-gradient(ellipse at top right,#37132755,transparent 55%)}
+.interior-page>.roster-section,.interior-page>.world-section{border-top:0}
+.interior-page>.demo-section{min-height:calc(100svh - 84px)}
+.interior-page .faq-section{padding-top:80px}
+.hub-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:40px}
+.hub-card{position:relative;min-height:300px;isolation:isolate;overflow:hidden;border:1px solid var(--line);display:flex;align-items:flex-end;background:var(--panel)}
+.hub-card>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .3s}
+.hub-card:nth-child(2)>img{object-fit:contain;object-position:right center}
+.hub-card:before{content:'';position:absolute;inset:0;background:linear-gradient(0deg,#09090ef5,transparent);z-index:-1}
+.hub-card>div{padding:30px}.hub-card h3{font-size:38px}.hub-card p{margin-top:10px;color:#e0d5e3}.hub-card:hover{border-color:var(--red)}.hub-card:hover>img{transform:scale(1.035)}
+.not-found p{margin:30px 0;max-width:600px}
+@media(min-width:1101px){.navigation{gap:20px}.site-header{gap:24px}}
+@media(max-width:760px){.hub-grid{grid-template-columns:1fr}.hub-card{min-height:270px}.interior-page .demo-content{padding-top:65px}}

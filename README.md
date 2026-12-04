@@ -21,6 +21,10 @@ npm run preview
 
 Stop the development server before using preview on the same port. The production files are in dist; serve them over HTTP rather than opening index.html directly. Build pre-renders React content for search engines, then hydrates it for interaction.
 
+## Page structure
+
+Home `/`, The Game `/game/`, Fighters `/fighters/`, The Worlds `/worlds/`, Watch `/watch/`, PC Demo `/demo/`. Each route is a real pre-rendered HTML page with its own title, description, canonical URL and social metadata. Standard navigation supports browser Back/Forward and direct links. The build also emits 404.html and a six-page sitemap. Render serves these static folders directly; no SPA catch-all rewrite is needed.
+
 ## Included
 
 - Cinematic landing page, 16-character interactive roster with actual idle clips and search.
