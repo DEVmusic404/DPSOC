@@ -2,6 +2,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { render } from '../.ssr/entry-server.js';
 import { pages, notFoundPage, siteOrigin } from '../src/pages.js';
+import { structuredDataForPage } from '../src/seo.js';
 const template=await fs.readFile('dist/index.html','utf8');
 if (!template.includes('<div id="root"></div>')) throw new Error('Prerender root marker missing');
 const escape=value=>value.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;');
@@ -13,11 +14,8 @@ for (const page of [...pages,notFoundPage]) {
   .replace(/(<meta property="og:url" content=")[^"]*/,`$1${url}`);
  for (const attr of ['property="og:title"','name="twitter:title"']) html=html.replace(new RegExp(`(<meta ${attr} content=")[^"]*`),`$1${escape(page.title)}`);
  for (const attr of ['property="og:description"','name="twitter:description"']) html=html.replace(new RegExp(`(<meta ${attr} content=")[^"]*`),`$1${escape(page.description)}`);
- html=html.replace(/(<script type="application\/ld\+json">)(.*?)(<\/script>)/,(_,open,json,close)=>{
-  const graph=JSON.parse(json);
-  graph['@graph'].push({'@type':'WebPage','@id':url+'#page',url,name:page.title,description:page.description,isPartOf:{'@id':siteOrigin+'/#website'}});
-  return open+JSON.stringify(graph)+close;
- });
+ const graph=JSON.stringify(structuredDataForPage(page)).replaceAll('<','\\u003c');
+ html=html.replace('<!--seo-structured-data-->', '<script type="application/ld+json">'+graph+'</script>');
  if(page.id==='not-found') html=html.replace('index,follow,max-image-preview:large','noindex,follow');
  html=html.replace('<div id="root"></div>','<div id="root">'+render(page.path)+'</div>');
  const target=page.id==='home'?'dist/index.html':page.id==='not-found'?'dist/404.html':path.join('dist',page.id,'index.html');

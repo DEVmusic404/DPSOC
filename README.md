@@ -83,3 +83,9 @@ These pages cover the current website and Windows Nightfall demo. Keep their dat
 ## Official music album
 
 The official album appears on Home and the Watch page at `/watch/#album`. The exact supplied playlist is `OLAK5uy_lqnkgUyGcXayOaoijr_nG6g6W0iuTOqu0`. Its published YouTube cover art is stored locally in public/assets/official-album-cover.png. A privacy-enhanced playlist player loads only after a play click; a normal YouTube link remains available for sign-in or embed restrictions. No audio autoplays on page load. Album details live in src/content.js and presentation in src/AlbumFeature.jsx.
+
+## Cross-site SEO connections
+
+src/seo.js builds route-specific JSON-LD. The VideoGame entity identifies https://dev-404.com/game as another representation of the same game; DEV Studios links to its official YouTube channel. The Watch page describes the two official films as VideoObjects using publication timestamps verified from YouTube public metadata on December 4, 2026, and describes the supplied playlist as the official MusicAlbum. Film and album links are relationships, not claims that they are the same entity as the game. No unverified artist, track count, release date, rating or sales data is added.
+
+Every page keeps its own official-domain canonical. Visible links to the DEV 404 game page appear in the footer and the studio sections on Home/The Game. Search indexing and rich-result eligibility are controlled by search engines; this markup does not guarantee rankings. Reciprocal links from the DEV 404 page and official YouTube descriptions can reinforce the connection, but those external pages/accounts were not modified in this update.

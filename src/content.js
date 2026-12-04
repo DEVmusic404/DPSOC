@@ -1,3 +1,4 @@
+export const companionGameUrl = 'https://dev-404.com/game';
 export const album = {
  title: 'DEVPOOL: Sound of Combat',
  playlistId: 'OLAK5uy_lqnkgUyGcXayOaoijr_nG6g6W0iuTOqu0',
@@ -8,8 +9,8 @@ export const album = {
 export const channel = 'https://www.youtube.com/@DEV_STUDIOS_404';
 export const demoFile = 'DEVPOOL-Demo-Setup-1.0.0-demo1.exe';
 export const films = [
- { id: 'jphoDSUouZo', title: 'The Null Director', label: 'OFFICIAL STORY CINEMATIC', description: 'Enter the Null Director’s world. A chapter of DEVPOOL’s story, told through music and cinematic action.' },
- { id: 'BrD7vTBC25Q', title: 'DEVPOOL — Night Fall', label: 'OFFICIAL STORY CINEMATIC', description: 'The dream begins in Nightfall. Watch the official cinematic from DEV Studios.' }
+ { id: 'jphoDSUouZo', uploadDate: '2026-11-12T10:11:40-08:00', title: 'The Null Director', label: 'OFFICIAL STORY CINEMATIC', description: 'Enter the Null Director’s world. A chapter of DEVPOOL’s story, told through music and cinematic action.' },
+ { id: 'BrD7vTBC25Q', uploadDate: '2026-11-04T17:43:19-08:00', title: 'DEVPOOL — Night Fall', label: 'OFFICIAL STORY CINEMATIC', description: 'The dream begins in Nightfall. Watch the official cinematic from DEV Studios.' }
 ];
 export const fighters = [
  { id:'devpool', name:'DEVPOOL', role:'THE FIGHT STARTS HERE', realm:'Across the dream', color:'#fa2448', description:'Black mask. Red eyes. No intention of backing down. Step into DEVPOOL’s shoes and take on the fighters standing between you and the next part of the dream.' },
