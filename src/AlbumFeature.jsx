@@ -4,7 +4,7 @@ import {album} from './content';
 
 export default function AlbumFeature({onPlay,compact=false}) {
  if(compact) return <section className="section album-teaser" aria-label="Official DEVPOOL music album">
-  <img src={album.cover} alt="DEVPOOL: Sound of Combat official original game soundtrack cover" width="1200" height="1200" loading="lazy"/>
+  <img src={album.cover} alt="DEVPOOL: Sound of Combat official original game soundtrack cover" width="220" height="220" loading="lazy"/>
   <div><p className="eyebrow">THE OFFICIAL MUSIC ALBUM</p><h3>THE SOUND BEHIND THE FIGHT.</h3><p>Take the dream with you. Listen to the official DEVPOOL: Sound of Combat album.</p><a className="button primary" href="/watch/#album"><Music2 size={19}/> EXPLORE THE ALBUM</a></div>
  </section>;
  return <section className="official-album" id="album" aria-labelledby="album-title">
