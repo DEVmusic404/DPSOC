@@ -1,4 +1,4 @@
-DEVPOOL Android Demo - Test 11
-SHA-256
-e8f36f6b348446f78238c24f4c2ea5dff3bbbb0afcea93d6040b031dde15fe19  DEVPOOL-Demo-Android-Test11.apk
-Size: 797377814 bytes
+DEVPOOL Android Demo - Test 12
+File: DEVPOOL-Demo-Android-Test12.apk
+Size: 837272250 bytes
+SHA-256: 606f116b4b3e5bb37054c656a00f694290f155bdbdc4e1ac5ccf0409eb4c84e2

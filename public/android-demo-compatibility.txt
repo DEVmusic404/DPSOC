@@ -1,4 +1,4 @@
-DEVPOOL Android Demo - Test 11
+DEVPOOL Android Demo - Test 12
 Compatibility and provisional hardware targets
 
 This is an early phone test build. No minimum playable hardware or sustained phone frame rate has been validated yet. Do not use these provisional targets as a purchase recommendation.
@@ -38,3 +38,6 @@ Test 9 touch controls were approved by the phone tester. Test 10 retains that la
 
 TEST 11 CAMERA / LEFT STICK / GATE RETEST
 Raises the exploration camera by 25 percent with a downward view, softens left-stick response and restores the Astral Sanctuary gate to original mesh detail. Camera return and button layout are retained. Test the gate appearance and sustained performance on the phone.
+
+TEST 12 FALLBACK GEOMETRY / FLUID MOTION RETEST
+Rebuilds structural Nanite fallback meshes from source with controlled mobile triangle budgets, restores normal maps on six ground/gate materials, and softens exploration acceleration, turning and camera movement. Test 11 raised view and button layout retained. The phone tester reported the previous version smooth on REVVL 6 Pro. The added geometry and shading require fresh sustained performance and visual checks.
