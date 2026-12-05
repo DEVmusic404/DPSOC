@@ -1,4 +1,4 @@
-DEVPOOL Android Demo - Textures 16
+DEVPOOL Android Demo - Controls 17
 Compatibility and provisional hardware targets
 
 This is an early phone test build. No minimum playable hardware or sustained phone frame rate has been validated yet. Do not use these provisional targets as a purchase recommendation.
@@ -52,3 +52,6 @@ Sharper structural textures, trilinear anisotropic filtering and restored wall/s
 
 TEXTURES 16 SOURCE DETAIL RETEST
 Selected ground/gate color atlases retain their original 4K source limit;other selected architecture retains2K. Normal maps capped1K/2K. Identical source textures share14canonical assets instead of26copies. Shader sample count, render scale0.65,Performance pool180MB and30FPS target retained. Phone performance and appearance are still subject to testing.
+
+CONTROLS17 DUEL INPUT RETEST
+Joystick/touchDpad share fight movement and combo axes. Dpad slide/diagonal gestures;neutral flushing after release/reset;left-stick gain+15percent;automaticbackflip disabled. Textures16visuals retained.13packaged emulator checks passed;physical-phone control feel and multitouch confirmation pending.

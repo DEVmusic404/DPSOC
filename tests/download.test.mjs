@@ -10,4 +10,4 @@ test('Public demo uses the official Microsoft Store listing',()=>{
  assert.equal(isExternalDownload('/downloads/demo.exe'),false);
 });
 
-test('Android download uses the published Textures 16 APK release',()=>{const url=new URL(androidDemoDownloadUrl);assert.equal(url.hostname,'github.com');assert.ok(url.pathname.endsWith('/android-demo-textures16/DEVPOOL-Demo-Android-Textures16.apk'));});
+test('Android download uses the published Controls 17 APK release',()=>{const url=new URL(androidDemoDownloadUrl);assert.equal(url.hostname,'github.com');assert.ok(url.pathname.endsWith('/android-demo-controls17/DEVPOOL-Demo-Android-Controls17.apk'));});
