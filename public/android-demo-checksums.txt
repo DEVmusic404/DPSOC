@@ -1,4 +1,4 @@
-DEVPOOL Android Demo - Quality 15
-File: DEVPOOL-Demo-Android-Quality15.apk
-Size: 843287530 bytes
-SHA-256: b31004c1f73ece59f87d1cf524abb04eb91ac904d2a076825dda11fb298bbf51
+DEVPOOL Android Demo - Textures 16
+File: DEVPOOL-Demo-Android-Textures16.apk
+Size: 889445318 bytes
+SHA-256: 77e280cfc0e13d42db31a7755f5257a903d87e08e0f48ebbbfc037efbfae691e

@@ -1,4 +1,4 @@
-DEVPOOL Android Demo - Quality 15
+DEVPOOL Android Demo - Textures 16
 Compatibility and provisional hardware targets
 
 This is an early phone test build. No minimum playable hardware or sustained phone frame rate has been validated yet. Do not use these provisional targets as a purchase recommendation.
@@ -49,3 +49,6 @@ Final 14: steady camera on release, nearby visible enemy camera tracking during 
 
 QUALITY 15 SURFACE DETAIL RETEST
 Sharper structural textures, trilinear anisotropic filtering and restored wall/stair/bridge normal maps. Render scale0.65, Performance pool180MB and30FPS target retained. Physical-phone sustained FPS and visual comparison required.
+
+TEXTURES 16 SOURCE DETAIL RETEST
+Selected ground/gate color atlases retain their original 4K source limit;other selected architecture retains2K. Normal maps capped1K/2K. Identical source textures share14canonical assets instead of26copies. Shader sample count, render scale0.65,Performance pool180MB and30FPS target retained. Phone performance and appearance are still subject to testing.

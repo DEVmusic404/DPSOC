@@ -6,7 +6,7 @@ export function classifyPlatform({ userAgent = '', platform = '', maxTouchPoints
   return 'other';
 }
 export function downloadState(platform, available) {
-  if (platform === 'android') return { enabled: true, label: 'Download Android demo APK', detail: 'Android Quality 15 · 843 MB · Performance preset · Phone compatibility is being tested.' };
+  if (platform === 'android') return { enabled: true, label: 'Download Android demo APK', detail: 'Android Textures 16 · 889 MB · Performance preset · Phone compatibility is being tested.' };
   if (!platform) return { enabled: false, label: 'Checking your device…', detail: 'Windows PC demo · 64-bit' };
   if (platform === 'mobile') return { enabled: false, label: 'Windows or Android required', detail: 'No iPhone or iPad version is available. Watch every preview here, or visit on Windows or Android to download.' };
   if (platform !== 'windows') return { enabled: false, label: 'Windows PC required', detail: 'This demo is for 64-bit Windows. macOS and Linux versions are not available.' };
