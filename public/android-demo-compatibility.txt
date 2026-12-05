@@ -1,4 +1,4 @@
-DEVPOOL Android Demo - Test 6
+DEVPOOL Android Demo - Test 7
 Compatibility and provisional hardware targets
 
 This is an early phone test build. No minimum playable hardware or sustained phone frame rate has been validated yet. Do not use these provisional targets as a purchase recommendation.

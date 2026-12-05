@@ -10,4 +10,4 @@ test('Public demo uses the official Microsoft Store listing',()=>{
  assert.equal(isExternalDownload('/downloads/demo.exe'),false);
 });
 
-test('Android download uses the published Test 6 APK release',()=>{const url=new URL(androidDemoDownloadUrl);assert.equal(url.hostname,'github.com');assert.ok(url.pathname.endsWith('/android-demo-test6/DEVPOOL-Demo-Android-Test6.apk'));});
+test('Android download uses the published Test 7 APK release',()=>{const url=new URL(androidDemoDownloadUrl);assert.equal(url.hostname,'github.com');assert.ok(url.pathname.endsWith('/android-demo-test7/DEVPOOL-Demo-Android-Test7.apk'));});
