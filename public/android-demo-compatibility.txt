@@ -1,4 +1,4 @@
-DEVPOOL Android Demo - Final 13
+DEVPOOL Android Demo - Final 14
 Compatibility and provisional hardware targets
 
 This is an early phone test build. No minimum playable hardware or sustained phone frame rate has been validated yet. Do not use these provisional targets as a purchase recommendation.
@@ -44,3 +44,5 @@ Rebuilds structural Nanite fallback meshes from source with controlled mobile tr
 
 FINAL 13 STARTUP / CONTROL SIZE
 Protects the complete startup movie before the main menu. Enlarges touch buttons 15 percent and joystick disks/thumbs 25 percent while retaining transparency and current sensitivity. Keeps Test 12 geometry and fluid movement. Final confirmation on the phone is still recommended.
+
+Final 14: steady camera on release, nearby visible enemy camera tracking during exploration, measured menu/story/level-music balancing, and left joystick enlarged by another 25 percent with proportionally greater travel.
