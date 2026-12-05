@@ -1,4 +1,4 @@
-DEVPOOL Android Demo - Test 9
+DEVPOOL Android Demo - Test 10
 Compatibility and provisional hardware targets
 
 This is an early phone test build. No minimum playable hardware or sustained phone frame rate has been validated yet. Do not use these provisional targets as a purchase recommendation.
@@ -32,3 +32,6 @@ The user reported a prior build playable at 22-28 FPS on REVVL 6 5G (TMAF035G). 
 
 TEST 9 VISUAL / TOUCH RETEST
 Test 8 was reported smooth by the phone tester. Test 9 improves selected walls/buildings and touch layout while retaining the 0.65 render scale and enemy scheduling. The targeted scenery quality increase requires a phone performance comparison; no new FPS result is claimed.
+
+TEST 10 CAMERA / SOLID SURFACES RETEST
+Test 9 touch controls were approved by the phone tester. Test 10 retains that layout, adds automatic camera return behind Devpool, and uses opaque two-sided structural materials plus unreduced structural geometry. Decorative assets remain reduced. The extra structural geometry requires another phone performance comparison.
