@@ -82,7 +82,7 @@ These pages cover the current website and Windows Nightfall demo. Keep their dat
 
 ## Android demo test download
 
-Android browsers on `/demo/` receive the Test 5 APK download; Windows browsers keep the Microsoft Store button and iPhone/iPad browsers cannot download an incompatible installer. `src/download.js` holds the GitHub Release asset URL. The APK is hosted as a release asset rather than committed into website source. `public/android-demo-checksums.txt` contains its SHA-256 and size. Android instructions identify this as an early test build and explain updating the installed demo to preserve saved progress. Gameplay performance and physical-phone installation still require device testing.
+Android browsers on `/demo/` receive the Test 6 APK download; Windows browsers keep the Microsoft Store button and iPhone/iPad browsers cannot download an incompatible installer. `src/download.js` holds the GitHub Release asset URL. The APK is hosted as a release asset rather than committed into website source. `public/android-demo-checksums.txt` contains its SHA-256 and size. Android instructions identify this as an early test build and explain updating the installed demo to preserve saved progress. Test 6 adds Xbox-style touch controls, native settings and pause/resume, and further Android asset optimization. The download is 789,143,750 bytes. `public/android-demo-compatibility.txt` lists the package compatibility floor and provisional hardware targets; these are not validated phone requirements. Physical-phone performance, video playback and a full playthrough still require device testing.
 
 ## Official music album
 

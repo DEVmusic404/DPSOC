@@ -1,0 +1,28 @@
+DEVPOOL Android Demo - Test 6
+Compatibility and provisional hardware targets
+
+This is an early phone test build. No minimum playable hardware or sustained phone frame rate has been validated yet. Do not use these provisional targets as a purchase recommendation.
+
+PACKAGE COMPATIBILITY
+Android 8.0 (API 26) or newer; 64-bit Android OS and ARM64 processor.
+OpenGL ES 3.2 or a compatible Vulkan 1.1+ driver. The intended Vulkan path requires Android 10+.
+ETC2 textures. The phone download is one APK, approximately 789 MB.
+32-bit Android, iPhone and iPad are not supported. Installation eligibility does not guarantee playable performance.
+
+PROVISIONAL MINIMUM TEST TARGET
+Android 10+, 6 GB RAM, Snapdragon 778G / Dimensity 1080 performance class.
+Performance preset, 720p rendering and a 30 FPS target.
+Allow at least 6 GB free storage for installation, updates and diagnostics.
+
+PROVISIONAL RECOMMENDED TEST TARGET
+Android 12+, 8 GB RAM, Snapdragon 8 Gen 1 / Dimensity 8100 performance class.
+Start in Performance mode; increase quality only after stable gameplay is established.
+8 GB free storage preferred.
+
+CURRENT TEST COVERAGE
+Nightfall loading and camera-relative direction checks were exercised in Android 14 emulators configured with 4 GB/720p and 8 GB/1080p. The normal Play Demo, film-skip, settings and pause/resume flow was also checked. PC emulators do not reproduce phone GPU speed, heat, battery use or sustained frame rate.
+Emulator video playback showed incorrect colors and intermittent black output. Physical-phone playback, multitouch combat and a full playthrough still need testing.
+
+UPDATING
+Install over the existing Android demo without uninstalling to retain its app data.
+Windows players should use the Microsoft Store download on the website.

@@ -1,4 +1,4 @@
-DEVPOOL Android Demo - Test 5
+DEVPOOL Android Demo - Test 6
 SHA-256
-44f604c752920e7ea2302cb126ba683f6df7ef63145e7162948986288c73dcc8  DEVPOOL-Demo-Android-NightfallLite-test5.apk
-Size: 903762678 bytes
+e54885216f0d265cac3c78982d4bf00c088ea9391899c3a79c6bc7b4285b833e  DEVPOOL-Demo-Android-Test6.apk
+Size: 789143750 bytes
