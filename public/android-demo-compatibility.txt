@@ -58,3 +58,6 @@ Joystick/touchDpad share fight movement and combo axes. Dpad slide/diagonal gest
 
 MOVES18 PAUSE MENU
 Adds a Special Moves button while paused, listing four verified DEVPOOL cinematic combos and damage values. Back means away from the opponent; return to centre between repeated Back taps. RP means right-stick press / RP touch button. Returning from the list keeps the game paused. Controls17 input and approved Textures16 visuals retained.
+
+CONTROLLER19 TOUCH / GAMEPAD RETEST
+Right-touch camera response +55percent; unchanged joystick graphics with enlarged invisible capture areas (left+25percent, right+50percent). Adds Controls / View in pause. Explicit Android Bluetooth-controller support; sticks and D-pad use screen-relative duel input. Controller main-menu navigation, pause, controls guide and Special Moves shortcuts. Pair through Android Bluetooth settings. Actual Bluetooth pairing and feel require a physical-phone test. Approved scenery and rendering budgets retained.
