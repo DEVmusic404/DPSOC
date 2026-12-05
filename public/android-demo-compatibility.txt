@@ -1,4 +1,4 @@
-DEVPOOL Android Demo - Test 8
+DEVPOOL Android Demo - Test 9
 Compatibility and provisional hardware targets
 
 This is an early phone test build. No minimum playable hardware or sustained phone frame rate has been validated yet. Do not use these provisional targets as a purchase recommendation.
@@ -29,3 +29,6 @@ Windows players should use the Microsoft Store download on the website.
 
 TEST 8 PERFORMANCE RETEST
 The user reported a prior build playable at 22-28 FPS on REVVL 6 5G (TMAF035G). Test 8 uses a lower fixed render scale and updated enemy scheduling while retaining Test 7 camera controls. An FPS improvement on that phone has not yet been measured. The image may be slightly softer.
+
+TEST 9 VISUAL / TOUCH RETEST
+Test 8 was reported smooth by the phone tester. Test 9 improves selected walls/buildings and touch layout while retaining the 0.65 render scale and enemy scheduling. The targeted scenery quality increase requires a phone performance comparison; no new FPS result is claimed.
