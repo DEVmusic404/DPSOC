@@ -1,4 +1,4 @@
-DEVPOOL Android Demo - Test 10
+DEVPOOL Android Demo - Test 11
 Compatibility and provisional hardware targets
 
 This is an early phone test build. No minimum playable hardware or sustained phone frame rate has been validated yet. Do not use these provisional targets as a purchase recommendation.
@@ -35,3 +35,6 @@ Test 8 was reported smooth by the phone tester. Test 9 improves selected walls/b
 
 TEST 10 CAMERA / SOLID SURFACES RETEST
 Test 9 touch controls were approved by the phone tester. Test 10 retains that layout, adds automatic camera return behind Devpool, and uses opaque two-sided structural materials plus unreduced structural geometry. Decorative assets remain reduced. The extra structural geometry requires another phone performance comparison.
+
+TEST 11 CAMERA / LEFT STICK / GATE RETEST
+Raises the exploration camera by 25 percent with a downward view, softens left-stick response and restores the Astral Sanctuary gate to original mesh detail. Camera return and button layout are retained. Test the gate appearance and sustained performance on the phone.
