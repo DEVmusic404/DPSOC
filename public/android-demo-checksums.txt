@@ -1,4 +1,4 @@
-DEVPOOL Android Demo - Final 14
-File: DEVPOOL-Demo-Android-Final14.apk
-Size: 837275158 bytes
-SHA-256: 2bdb0c166cf5dbcc0ad0be484e7ba907d29e824e8094ef130ccf2657c993dfe7
+DEVPOOL Android Demo - Quality 15
+File: DEVPOOL-Demo-Android-Quality15.apk
+Size: 843287530 bytes
+SHA-256: b31004c1f73ece59f87d1cf524abb04eb91ac904d2a076825dda11fb298bbf51
