@@ -1,4 +1,4 @@
-DEVPOOL Android Demo - Controls 17
-File: DEVPOOL-Demo-Android-Controls17.apk
-Size: 889449582 bytes
-SHA-256: 33340f551d7150d3fd7ff7ed6e24421f02f60f7b871b8cd765ae323f0a283164
+DEVPOOL Android Demo - Moves 18
+File: DEVPOOL-Demo-Android-Moves18.apk
+Size: 889453782 bytes
+SHA-256: 1103e36747095707eafc6f3e21e370180bcb9745118d37fdef4d5c70610dc30c

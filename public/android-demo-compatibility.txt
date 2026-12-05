@@ -55,3 +55,6 @@ Selected ground/gate color atlases retain their original 4K source limit;other s
 
 CONTROLS17 DUEL INPUT RETEST
 Joystick/touchDpad share fight movement and combo axes. Dpad slide/diagonal gestures;neutral flushing after release/reset;left-stick gain+15percent;automaticbackflip disabled. Textures16visuals retained.13packaged emulator checks passed;physical-phone control feel and multitouch confirmation pending.
+
+MOVES18 PAUSE MENU
+Adds a Special Moves button while paused, listing four verified DEVPOOL cinematic combos and damage values. Back means away from the opponent; return to centre between repeated Back taps. RP means right-stick press / RP touch button. Returning from the list keeps the game paused. Controls17 input and approved Textures16 visuals retained.
