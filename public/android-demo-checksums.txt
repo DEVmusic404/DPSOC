@@ -1,4 +1,4 @@
-DEVPOOL Android Demo - Test 7
+DEVPOOL Android Demo - Test 8
 SHA-256
-c1e8c8ddfd1d007d1735d61383c68160d4f221bcace9a03e0b831354aac26238  DEVPOOL-Demo-Android-Test7.apk
-Size: 789148154 bytes
+93687ad77fedd27735c51de8b957421004a354c3599babc03c1e75402688c22c  DEVPOOL-Demo-Android-Test8.apk
+Size: 789154346 bytes

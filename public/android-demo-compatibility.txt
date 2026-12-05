@@ -1,4 +1,4 @@
-DEVPOOL Android Demo - Test 7
+DEVPOOL Android Demo - Test 8
 Compatibility and provisional hardware targets
 
 This is an early phone test build. No minimum playable hardware or sustained phone frame rate has been validated yet. Do not use these provisional targets as a purchase recommendation.
@@ -26,3 +26,6 @@ Emulator video playback showed incorrect colors and intermittent black output. P
 UPDATING
 Install over the existing Android demo without uninstalling to retain its app data.
 Windows players should use the Microsoft Store download on the website.
+
+TEST 8 PERFORMANCE RETEST
+The user reported a prior build playable at 22-28 FPS on REVVL 6 5G (TMAF035G). Test 8 uses a lower fixed render scale and updated enemy scheduling while retaining Test 7 camera controls. An FPS improvement on that phone has not yet been measured. The image may be slightly softer.
