@@ -1,63 +1,32 @@
-DEVPOOL Android Demo - Controls 17
-Compatibility and provisional hardware targets
+DEVPOOL: Sound of Combat - provisional full-game hardware targets
+Updated December 5, 2026
 
-This is an early phone test build. No minimum playable hardware or sustained phone frame rate has been validated yet. Do not use these provisional targets as a purchase recommendation.
+Full game planned for Microsoft Store and Steam on Windows PC, and Android mobile.
+These figures are development targets, subject to qualification. They are not guaranteed frame rates or certified minimum hardware.
 
-PACKAGE COMPATIBILITY
-Android 8.0 (API 26) or newer; 64-bit Android OS and ARM64 processor.
-OpenGL ES 3.2 or a compatible Vulkan 1.1+ driver. The intended Vulkan path requires Android 10+.
-ETC2 textures. The phone download is one APK, approximately 789 MB.
-32-bit Android, iPhone and iPad are not supported. Installation eligibility does not guarantee playable performance.
+WINDOWS PC MINIMUM TARGET
+Windows 10/11 64-bit; Intel Core i3-8100 / AMD Ryzen 3 1200.
+8 GB RAM; dedicated GPU with 2 GB VRAM and DirectX 11 support.
+30 GB free storage. Performance preset, 720p target.
 
-PROVISIONAL MINIMUM TEST TARGET
-Android 10+, 6 GB RAM, Snapdragon 778G / Dimensity 1080 performance class.
-Performance preset, 720p rendering and a 30 FPS target.
-Allow at least 6 GB free storage for installation, updates and diagnostics.
+WINDOWS PC RECOMMENDED TARGET
+Windows 11 64-bit; Intel Core i5-10400 / AMD Ryzen 5 3600.
+16 GB RAM; NVIDIA RTX 2060 / AMD RX 6600 or better, DirectX 12.
+30 GB free storage on an SSD. Balanced preset, 1080p target.
 
-PROVISIONAL RECOMMENDED TEST TARGET
-Android 12+, 8 GB RAM, Snapdragon 8 Gen 1 / Dimensity 8100 performance class.
-Start in Performance mode; increase quality only after stable gameplay is established.
-8 GB free storage preferred.
+ANDROID MINIMUM TARGET
+Android 10+, ARM64, MediaTek Dimensity 700 class, 4 GB RAM.
+Compatible Vulkan 1.1 or OpenGL ES 3.2 driver; 12 GB free storage.
+Performance preset, 30 FPS target. Touch controls or compatible gamepad.
 
-CURRENT TEST COVERAGE
-Nightfall loading and camera-relative direction checks were exercised in Android 14 emulators configured with 4 GB/720p and 8 GB/1080p. The normal Play Demo, film-skip, settings and pause/resume flow was also checked. PC emulators do not reproduce phone GPU speed, heat, battery use or sustained frame rate.
-Emulator video playback showed incorrect colors and intermittent black output. Physical-phone playback, multitouch combat and a full playthrough still need testing.
+ANDROID RECOMMENDED TARGET
+Android 13+, ARM64, Snapdragon 778G / Dimensity 1080 class or better.
+8 GB RAM; compatible Vulkan driver; 16 GB free storage preferred.
+Start in Performance and increase visual settings after checking stability.
 
-UPDATING
-Install over the existing Android demo without uninstalling to retain its app data.
-Windows players should use the Microsoft Store download on the website.
+The full Android ARM64 APK is about 3.75 GB and is in private testing.
+The REVVL TMAF035G Android 13 install succeeded; full-game playtesting continues.
+Sustained campaign performance and Bluetooth controller combinations still need validation.
+The public Android download remains the smaller Nightfall Controller 19 demo.
 
-TEST 8 PERFORMANCE RETEST
-The user reported a prior build playable at 22-28 FPS on REVVL 6 5G (TMAF035G). Test 8 uses a lower fixed render scale and updated enemy scheduling while retaining Test 7 camera controls. An FPS improvement on that phone has not yet been measured. The image may be slightly softer.
-
-TEST 9 VISUAL / TOUCH RETEST
-Test 8 was reported smooth by the phone tester. Test 9 improves selected walls/buildings and touch layout while retaining the 0.65 render scale and enemy scheduling. The targeted scenery quality increase requires a phone performance comparison; no new FPS result is claimed.
-
-TEST 10 CAMERA / SOLID SURFACES RETEST
-Test 9 touch controls were approved by the phone tester. Test 10 retains that layout, adds automatic camera return behind Devpool, and uses opaque two-sided structural materials plus unreduced structural geometry. Decorative assets remain reduced. The extra structural geometry requires another phone performance comparison.
-
-TEST 11 CAMERA / LEFT STICK / GATE RETEST
-Raises the exploration camera by 25 percent with a downward view, softens left-stick response and restores the Astral Sanctuary gate to original mesh detail. Camera return and button layout are retained. Test the gate appearance and sustained performance on the phone.
-
-TEST 12 FALLBACK GEOMETRY / FLUID MOTION RETEST
-Rebuilds structural Nanite fallback meshes from source with controlled mobile triangle budgets, restores normal maps on six ground/gate materials, and softens exploration acceleration, turning and camera movement. Test 11 raised view and button layout retained. The phone tester reported the previous version smooth on REVVL 6 Pro. The added geometry and shading require fresh sustained performance and visual checks.
-
-FINAL 13 STARTUP / CONTROL SIZE
-Protects the complete startup movie before the main menu. Enlarges touch buttons 15 percent and joystick disks/thumbs 25 percent while retaining transparency and current sensitivity. Keeps Test 12 geometry and fluid movement. Final confirmation on the phone is still recommended.
-
-Final 14: steady camera on release, nearby visible enemy camera tracking during exploration, measured menu/story/level-music balancing, and left joystick enlarged by another 25 percent with proportionally greater travel.
-
-QUALITY 15 SURFACE DETAIL RETEST
-Sharper structural textures, trilinear anisotropic filtering and restored wall/stair/bridge normal maps. Render scale0.65, Performance pool180MB and30FPS target retained. Physical-phone sustained FPS and visual comparison required.
-
-TEXTURES 16 SOURCE DETAIL RETEST
-Selected ground/gate color atlases retain their original 4K source limit;other selected architecture retains2K. Normal maps capped1K/2K. Identical source textures share14canonical assets instead of26copies. Shader sample count, render scale0.65,Performance pool180MB and30FPS target retained. Phone performance and appearance are still subject to testing.
-
-CONTROLS17 DUEL INPUT RETEST
-Joystick/touchDpad share fight movement and combo axes. Dpad slide/diagonal gestures;neutral flushing after release/reset;left-stick gain+15percent;automaticbackflip disabled. Textures16visuals retained.13packaged emulator checks passed;physical-phone control feel and multitouch confirmation pending.
-
-MOVES18 PAUSE MENU
-Adds a Special Moves button while paused, listing four verified DEVPOOL cinematic combos and damage values. Back means away from the opponent; return to centre between repeated Back taps. RP means right-stick press / RP touch button. Returning from the list keeps the game paused. Controls17 input and approved Textures16 visuals retained.
-
-CONTROLLER19 TOUCH / GAMEPAD RETEST
-Right-touch camera response +55percent; unchanged joystick graphics with enlarged invisible capture areas (left+25percent, right+50percent). Adds Controls / View in pause. Explicit Android Bluetooth-controller support; sticks and D-pad use screen-relative duel input. Controller main-menu navigation, pause, controls guide and Special Moves shortcuts. Pair through Android Bluetooth settings. Actual Bluetooth pairing and feel require a physical-phone test. Approved scenery and rendering budgets retained.
+See https://www.devpoolsoundofcombat.com/game/#system-requirements

@@ -1,0 +1,32 @@
+DEVPOOL: Sound of Combat - provisional full-game hardware targets
+Updated December 5, 2026
+
+Full game planned for Microsoft Store and Steam on Windows PC, and Android mobile.
+These figures are development targets, subject to qualification. They are not guaranteed frame rates or certified minimum hardware.
+
+WINDOWS PC MINIMUM TARGET
+Windows 10/11 64-bit; Intel Core i3-8100 / AMD Ryzen 3 1200.
+8 GB RAM; dedicated GPU with 2 GB VRAM and DirectX 11 support.
+30 GB free storage. Performance preset, 720p target.
+
+WINDOWS PC RECOMMENDED TARGET
+Windows 11 64-bit; Intel Core i5-10400 / AMD Ryzen 5 3600.
+16 GB RAM; NVIDIA RTX 2060 / AMD RX 6600 or better, DirectX 12.
+30 GB free storage on an SSD. Balanced preset, 1080p target.
+
+ANDROID MINIMUM TARGET
+Android 10+, ARM64, MediaTek Dimensity 700 class, 4 GB RAM.
+Compatible Vulkan 1.1 or OpenGL ES 3.2 driver; 12 GB free storage.
+Performance preset, 30 FPS target. Touch controls or compatible gamepad.
+
+ANDROID RECOMMENDED TARGET
+Android 13+, ARM64, Snapdragon 778G / Dimensity 1080 class or better.
+8 GB RAM; compatible Vulkan driver; 16 GB free storage preferred.
+Start in Performance and increase visual settings after checking stability.
+
+The full Android ARM64 APK is about 3.75 GB and is in private testing.
+The REVVL TMAF035G Android 13 install succeeded; full-game playtesting continues.
+Sustained campaign performance and Bluetooth controller combinations still need validation.
+The public Android download remains the smaller Nightfall Controller 19 demo.
+
+See https://www.devpoolsoundofcombat.com/game/#system-requirements
